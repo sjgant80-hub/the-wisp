@@ -1,0 +1,71 @@
+{
+ "name": "The Wisp",
+ "title": "The Wisp · one mind across a thousand programs",
+ "light": true,
+ "description": "The Wisp walks a thousand programs and wakes only the part you need. Everything else stays asleep and costs nothing to run.",
+ "eyebrow": "The Wisp",
+ "h1": "One mind across <em>a thousand programs.</em>",
+ "sub": "Say what you need. The wisp wakes the few programs that do it, out of 1,695. Everything else stays asleep and costs nothing to run.",
+ "button": "Wake what I need",
+ "go": "#glass-wrap",
+ "claim": "1,695 programs. <b>Awake: only the ones you need.</b>",
+ "use": "Say what you need. <b>Watch it wake.</b>",
+ "stats": [
+  {
+   "n": "1,695",
+   "lab": "programs held as one estate, in <b>one small map</b>.",
+   "src": "estate.json",
+   "what": "the map"
+  },
+  {
+   "n": "1,587",
+   "lab": "of them asleep, using <b>no power at all</b>.",
+   "src": "estate.json",
+   "what": "the map"
+  },
+  {
+   "n": "14",
+   "lab": "tests guard the walk that finds them.",
+   "src": "test/wisp.test.mjs",
+   "what": "the tests"
+  }
+ ],
+ "glass": [
+  "class=\"stage\"",
+  "class=\"readout\""
+ ],
+ "titles": {
+  "Is the frontier spiraling or orbiting?": "Is the estate growing things other people can run?",
+  "What the frontier left that anyone can run.": "The newest programs, ready to open"
+ },
+ "css": ".legacy .stage{position:relative;margin-top:18px}.legacy canvas{width:100%;height:auto;max-height:560px;border-radius:14px}.legacy .legend{background:rgba(2,7,12,.75)}",
+ "tool": "<h3>What do you need?</h3><div class=\"row\"><label style=\"flex:1;min-width:220px\">One or two plain words<input id=\"wk-q\" type=\"text\" value=\"law\" autocomplete=\"off\"></label><button class=\"btn primary\" id=\"wk-save\" type=\"button\">Save the list</button></div><p class=\"out\" id=\"wk-out\" aria-live=\"polite\"></p><div id=\"wk-list\" class=\"chips\"></div>\n<script type=\"module\">const $ = (i) => document.getElementById(i), nodes = (await (await fetch('./estate.json')).json()).nodes.filter((n) => !n.private); let hit = []; const go = () => { const w = $('wk-q').value.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 2); hit = w.length ? nodes.filter((n) => n.url && w.some((x) => new RegExp('\\\\b' + x).test((n.name.replace(/^fall/, 'fall ') + ' ' + n.say).toLowerCase()))) : []; $('wk-out').textContent = w.length ? 'Woke ' + hit.length + ' of ' + nodes.length + '. The other ' + (nodes.length - hit.length) + ' stayed asleep.' : 'Type a word: law, account, vault, memory, voice.'; $('wk-list').replaceChildren(...hit.slice(0, 24).map((n) => { const a = document.createElement('a'); a.className = 'tag cy'; a.href = n.url; a.textContent = n.name; a.title = n.say; return a; })); }; $('wk-q').oninput = go; go(); $('wk-save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([hit.map((n) => n.name + '\\t' + n.url).join('\\n') + '\\n'], { type: 'text/plain' })); a.download = 'woken.txt'; a.click(); };</script>",
+ "steps": [
+  "Type what you need in a word or two: law, vault, memory.",
+  "The wisp wakes the programs that match. Press one to open it.",
+  "Save the list to keep it."
+ ],
+ "stack": [
+  {
+   "name": "The map",
+   "line": "Every program in the estate, with its live address."
+  },
+  {
+   "name": "The walk",
+   "line": "A golden-angle path that visits every program once and never twice."
+  },
+  {
+   "name": "The heat sink",
+   "line": "Counts what is awake against what is asleep, and keeps it cool."
+  },
+  {
+   "name": "The pulse",
+   "line": "Proves the wisp is alive, with one live edge at a time."
+  }
+ ],
+ "record": [
+  "<b>The map</b> was taken on 30 December 2026: 1,695 programs, 108 worked on that week, 1,587 asleep.",
+  "<b>Open to anyone:</b> 725 have a live page you can press now. The rest are parts other programs click into, or <span class=\"wait\">in build</span>.",
+  "<b>The walk</b> is the same every time, so anyone can check it."
+ ]
+}

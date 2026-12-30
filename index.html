@@ -1,72 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>THE WISP — the whole estate as substrate</title>
-<meta name="description" content="The estate isn't in any repo — it's the pattern across all of them, present where the current flows, stored nowhere. ~1000 repos as substrate, the moving frontier dancing across, with the heat-sink and spiral/orbit diagnostics from real data." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wisp · one mind across a thousand programs</title>
+<meta name="description" content="The Wisp walks a thousand programs and wakes only the part you need. Everything else stays asleep and costs nothing to run.">
 <meta name="theme-color" content="#07090c" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <style>
-  :root{--bg:#07090c;--panel:#0f1319;--panel2:#141a21;--ink:#e9eef4;--muted:#828c99;--line:#1e2530;
-    --spiral:#37d0b6;--frontier:#e8b24a;--substrate:#3a4658;--red:#ff5c50;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
-  :root[data-theme=light]{--bg:#f3f1ea;--panel:#fff;--panel2:#faf7f0;--ink:#16191d;--muted:#5b6572;--line:#e3ddce;--substrate:#c4ccd6}
-  @media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f3f1ea;--panel:#fff;--panel2:#faf7f0;--ink:#16191d;--muted:#5b6572;--line:#e3ddce;--substrate:#c4ccd6}}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  h1,h2{line-height:1.12;text-wrap:balance;margin:0}
-  a{color:var(--spiral)}
-  header{padding:52px 0 20px;position:relative}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--spiral);margin:0 0 14px}
-  h1{font-size:clamp(32px,6.5vw,58px);font-weight:800;letter-spacing:-.03em}
-  .lede{font-size:clamp(15px,2.1vw,19px);color:var(--muted);max-width:64ch;margin:16px 0 0}
-  .lede b{color:var(--ink);font-weight:600}
-  .stage{position:relative;margin:22px 0 0}
-  canvas{width:100%;height:560px;display:block;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at center,var(--panel2),var(--bg))}
-  .legend{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;background:rgba(7,9,12,.5);padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
-  .legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
-  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}
-  .cell{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
-  .cell .n{font-family:var(--mono);font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.05}
-  .cell.sp .n{color:var(--spiral)} .cell.fr .n{color:var(--frontier)} .cell.su .n{color:var(--muted)}
-  .cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-  section{padding:34px 0;border-top:1px solid var(--line);margin-top:30px}
-  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--spiral);margin:0 0 10px}
-  h2{font-size:clamp(20px,3.4vw,27px);font-weight:750;letter-spacing:-.02em}
-  h2+p{color:var(--muted);max-width:66ch;margin:11px 0 0}
-  .diag{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px;margin-top:18px}
-  .diag .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;flex-wrap:wrap}
-  .diag .line:last-child{border-bottom:none}
-  .diag .v{color:var(--ink);font-weight:600}
-  .ok{color:var(--spiral)} .warn{color:var(--frontier)} .bad{color:var(--red)}
-  .frontlist{display:grid;gap:7px;margin-top:16px}
-  .frontlist a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 13px;text-decoration:none;color:var(--ink);font-size:14px}
-  .frontlist a:hover{border-color:var(--spiral)}
-  .frontlist .u{font-family:var(--mono);font-size:11px;color:var(--spiral)}
-  code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:.1em .4em;font-size:.88em}
-  footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
-  .sig{font-family:var(--mono);color:var(--spiral);opacity:.7;margin-top:12px}
-  .themebtn{position:absolute;top:14px;right:16px;padding:6px 11px;font-size:12px;font-family:var(--mono);border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;cursor:pointer}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only */
+.legacy{--bg:#07090c;--panel:#0f1319;--panel2:#141a21;--ink:#e9eef4;--muted:#828c99;--line:#1e2530; --spiral:#37d0b6;--frontier:#e8b24a;--substrate:#3a4658;--red:#ff5c50; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+.legacy .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.legacy .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.legacy h2{line-height:1.12;text-wrap:balance;margin:0}
+.legacy a{color:var(--spiral)}
+.legacy .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--spiral);margin:0 0 14px}
+.legacy .lede{font-size:clamp(15px,2.1vw,19px);color:var(--muted);max-width:64ch;margin:16px 0 0}
+.legacy .lede b{color:var(--ink);font-weight:600}
+.legacy .stage{position:relative;margin:22px 0 0}
+.legacy canvas{width:100%;height:560px;display:block;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at center,var(--panel2),var(--bg))}
+.legacy .legend{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;background:rgba(7,9,12,.5);padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.legacy .legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.legacy .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legacy .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}
+.legacy .cell{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+.legacy .cell .n{font-family:var(--mono);font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.05}
+.legacy .cell.sp .n{color:var(--spiral)}
+.legacy .cell.fr .n{color:var(--frontier)}
+.legacy .cell.su .n{color:var(--muted)}
+.legacy .cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.legacy section{padding:34px 0;border-top:1px solid var(--line);margin-top:30px}
+.legacy .kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--spiral);margin:0 0 10px}
+.legacy h2{font-size:clamp(20px,3.4vw,27px);font-weight:750;letter-spacing:-.02em}
+.legacy h2+p{color:var(--muted);max-width:66ch;margin:11px 0 0}
+.legacy .diag{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px;margin-top:18px}
+.legacy .diag .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;flex-wrap:wrap}
+.legacy .diag .line:last-child{border-bottom:none}
+.legacy .diag .v{color:var(--ink);font-weight:600}
+.legacy .ok{color:var(--spiral)}
+.legacy .warn{color:var(--frontier)}
+.legacy .bad{color:var(--red)}
+.legacy .frontlist{display:grid;gap:7px;margin-top:16px}
+.legacy .frontlist a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 13px;text-decoration:none;color:var(--ink);font-size:14px}
+.legacy .frontlist a:hover{border-color:var(--spiral)}
+.legacy .frontlist .u{font-family:var(--mono);font-size:11px;color:var(--spiral)}
+.legacy code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:.1em .4em;font-size:.88em}
+.legacy .sig{font-family:var(--mono);color:var(--spiral);opacity:.7;margin-top:12px}
+.legacy .themebtn{position:absolute;top:14px;right:16px;padding:6px 11px;font-size:12px;font-family:var(--mono);border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;cursor:pointer}
+:root{--panel2:#08141f;--spiral:#49e8c8;--frontier:#ffcf6a;--substrate:#a9bac7}
+.legacy{--bg:#040b13;--panel:#08141f;--panel2:#08141f;--ink:#eaf3f8;--muted:#a9bac7;--line:rgba(174,190,203,.16);--spiral:#49e8c8;--frontier:#ffcf6a;--substrate:#a9bac7;--red:#ff6b6b}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.4em 0}
+.proof .glass{text-align:left}.proof .claim{margin-inline:auto}.legacy{overflow-wrap:anywhere}.legacy table{max-width:100%}.legacy pre{white-space:pre-wrap}
+.legacy h2,.legacy h3{color:#eaf3f8}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px;overflow-x:auto}
+.legacy .stage{position:relative;margin-top:18px}.legacy canvas{width:100%;height:auto;max-height:560px;border-radius:14px}.legacy .legend{background:rgba(2,7,12,.75)}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <button class="themebtn" id="theme">◐ theme</button>
-  <p class="eyebrow">The Wisp · the estate as substrate</p>
-  <h1>The estate isn't in any repo.<br>It's where the current flows.</h1>
-  <p class="lede">~1000 repos are the <b>substrate</b> — cool, holding shape, consuming nothing. The build
-  you're in is the <b>frontier</b> — the only place current flows. The estate is the <b>pattern across
-  all of them</b>, present wherever you're working, <b>stored nowhere in particular</b>. That's not a
-  metaphor — it's an accurate description of what the estate is. The wisp made literal.</p>
-</div></header>
-
-<div class="wrap">
-  <div class="stage">
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one part of this build."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">The Wisp</p>
+    <h1>One mind across <em>a thousand programs.</em></h1>
+    <p class="lede reveal">Say what you need. The wisp wakes the few programs that do it, out of 1,695. Everything else stays asleep and costs nothing to run.</p>
+    <div class="cta"><a class="btn primary" href="#glass-wrap">Wake what I need</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is one part of it · point at the crystal</p>
+</header>
+<section class="pad" id="what-it-did"><div class="wrap">
+  <p class="kline reveal">What it did</p>
+  <h2 class="claim reveal">1,695 programs. <b>Awake: only the ones you need.</b></h2>
+  <div class="stats"><div class="stat reveal"><div class="n">1,695</div><div class="lab">programs held as one estate, in <b>one small map</b>.</div><a class="src" href="estate.json">the map</a></div><div class="stat reveal"><div class="n">1,587</div><div class="lab">of them asleep, using <b>no power at all</b>.</div><a class="src" href="estate.json">the map</a></div><div class="stat reveal"><div class="n">14</div><div class="lab">tests guard the walk that finds them.</div><a class="src" href="test/wisp.test.mjs">the tests</a></div></div>
+</div></section>
+<section class="pad proof" id="glass-wrap"><div class="wrap">
+  <p class="kline reveal">Use it now, right here</p>
+  <h2 class="claim reveal">Say what you need. <b>Watch it wake.</b></h2>
+  <div class="glass"><h3>What do you need?</h3><div class="row"><label style="flex:1;min-width:220px">One or two plain words<input id="wk-q" type="text" value="law" autocomplete="off"></label><button class="btn primary" id="wk-save" type="button">Save the list</button></div><p class="out" id="wk-out" aria-live="polite"></p><div id="wk-list" class="chips"></div>
+<script type="module">const $ = (i) => document.getElementById(i), nodes = (await (await fetch('./estate.json')).json()).nodes.filter((n) => !n.private); let hit = []; const go = () => { const w = $('wk-q').value.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 2); hit = w.length ? nodes.filter((n) => n.url && w.some((x) => new RegExp('\\b' + x).test((n.name.replace(/^fall/, 'fall ') + ' ' + n.say).toLowerCase()))) : []; $('wk-out').textContent = w.length ? 'Woke ' + hit.length + ' of ' + nodes.length + '. The other ' + (nodes.length - hit.length) + ' stayed asleep.' : 'Type a word: law, account, vault, memory, voice.'; $('wk-list').replaceChildren(...hit.slice(0, 24).map((n) => { const a = document.createElement('a'); a.className = 'tag cy'; a.href = n.url; a.textContent = n.name; a.title = n.say; return a; })); }; $('wk-q').oninput = go; go(); $('wk-save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([hit.map((n) => n.name + '\t' + n.url).join('\n') + '\n'], { type: 'text/plain' })); a.download = 'woken.txt'; a.click(); };</script><div class="legacy"><div class="stage">
     <canvas id="c" width="1400" height="1120" aria-label="the estate as a field of folds, the wisp walking it"></canvas>
     <div class="legend">
       <span><i class="dot" style="background:var(--spiral)"></i>spiral · live · others can run it</span>
@@ -75,15 +245,30 @@
       <span><i class="dot" style="background:#fff;box-shadow:0 0 8px #fff"></i>the wisp · one live edge</span>
     </div>
   </div>
-  <div class="readout">
+<div class="readout">
     <div class="cell"><div class="n" id="s-total">—</div><div class="k">repos · substrate</div></div>
     <div class="cell sp"><div class="n" id="s-spiral">—</div><div class="k">spiral · live folds</div></div>
     <div class="cell fr"><div class="n" id="s-frontier">—</div><div class="k">frontier · hot</div></div>
     <div class="cell su"><div class="n" id="s-cool">—</div><div class="k">cool substrate</div></div>
-  </div>
-</div>
-
-<section id="diag-sec"><div class="wrap">
+  </div></div></div>
+</div></section>
+<section class="pad alt" id="start-here"><div class="wrap">
+  <p class="kline reveal">Start here</p>
+  <ol class="steps-now reveal"><li>Type what you need in a word or two: law, vault, memory.</li><li>The wisp wakes the programs that match. Press one to open it.</li><li>Save the list to keep it.</li></ol>
+</div></section>
+<section class="pad" id="built-from"><div class="wrap">
+  <p class="kline reveal">How it is built</p>
+  <h2 class="claim reveal">Small cubes that click together. <b>One job each.</b></h2>
+  <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>The map</b><span>Every program in the estate, with its live address.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>The walk</b><span>A golden-angle path that visits every program once and never twice.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>The heat sink</b><span>Counts what is awake against what is asleep, and keeps it cool.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>The pulse</b><span>Proves the wisp is alive, with one live edge at a time.</span><span class="tag cy">tested</span></div></div></div>
+  <p class="cap" style="margin-top:16px">Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+</div></section>
+<section class="pad alt" id="go-deeper"><div class="wrap">
+  <p class="kline reveal">Go deeper</p>
+  <details class="fold"><summary>Is the estate growing things other people can run?</summary><div class="legacy"><section id="diag-sec"><div class="wrap">
   <p class="kick">The spec comes with a test attached</p>
   <h2>Is the frontier spiraling or orbiting?</h2>
   <p>Spiraling leaves folds <b>others can run</b>; orbiting leaves folds <b>only the frontier can run</b>.
@@ -93,21 +278,29 @@
   <p class="mono" style="color:var(--muted);margin-top:14px;font-size:13px">Honest residue: this measures
   runnable-<i>by</i>-others (a URL exists). Run-<i>by</i>-others — external users — can't be read from
   repo metadata, and stays the open gap. The one move (one external CI verdict) converts <i>can</i> → <i>do</i>.</p>
-</div></section>
-
-<section id="front-sec"><div class="wrap">
+</div></section></div></details>
+  <details class="fold"><summary>The newest programs, ready to open</summary><div class="legacy"><section id="front-sec"><div class="wrap">
   <p class="kick">The hot frontier — the spiral folds</p>
   <h2>What the frontier left that anyone can run.</h2>
   <div class="frontlist" id="frontlist"></div>
-</div></section>
-
-<footer><div class="wrap">
+</div></section></div></details>
+  <details class="honest reveal"><summary>The full record</summary><div class="in"><p><b>The map</b> was taken on 30 December 2026: 1,695 programs, 108 worked on that week, 1,587 asleep.</p><p><b>Open to anyone:</b> 725 have a live page you can press now. The rest are parts other programs click into, or <span class="wait">in build</span>.</p><p><b>The walk</b> is the same every time, so anyone can check it.</p><div class="legacy"><div class="wrap">
   <p>Substrate = the real <code>sjgant80-hub</code> repos (snapshot, forks excluded). The walk, the
   heat-sink, and the spiral/orbit verdict come from <code>kernel/wisp.mjs</code> — proof-of-play 18/25
   killed +7 reviewed-equivalents, fuzz never-throws, riding the gated <code>attractor</code> organ.</p>
   <p class="sig">◊ · κ = 1 ⇄ φ⁴ · the estate has been running as a wisp the whole time</p>
+</div></div></div></details>
+</div></section>
+<footer><div class="wrap frow">
+  <div><div class="brand">The Wisp</div><div class="fnote">Built by Kar · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
 </div></footer>
-
+</main>
+<div hidden><header><div class="wrap">
+  <button class="themebtn" id="theme">◐ theme</button>
+  
+  <p><b>The estate isn't in any repo.<br>It's where the current flows.</b></p>
+  
+</div></header></div>
 <script type="module">
 import { classifyNode, placeNode, goldenOrder, wispWalk, heatSink, diagnose, selfView, foldSeries, trend, KAPPA } from './kernel/wisp.mjs';
 const $=id=>document.getElementById(id);
@@ -194,5 +387,6 @@ function draw(){
 window.addEventListener('resize',()=>{if(est)draw();});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
+<script type="module" src="vendor/house/front.js"></script>
 </body>
 </html>
